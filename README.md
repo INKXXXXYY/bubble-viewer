@@ -92,3 +92,11 @@ python -m http.server 8901     # 打开 index.html
 ## 许可
 
 MIT
+
+## 想先看看长什么样
+
+```bash
+cp data.sample.json data.json
+cp rooms.sample.json rooms.json
+python -m http.server 8901   # 打开 http://127.0.0.1:8901/
+```
