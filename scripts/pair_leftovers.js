@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const NOTES = 'C:/Users/hqy0309/Desktop/资料/笔记';
+const NOTES = 'NOTES_DIR';
 const IMG = path.join(NOTES, 'bubble_img.json');
 const [room, trFile, imgDir] = process.argv.slice(2);
 const dict = JSON.parse(fs.readFileSync(IMG, 'utf8').replace(/^\uFEFF/, ''));

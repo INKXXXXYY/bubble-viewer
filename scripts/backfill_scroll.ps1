@@ -9,7 +9,7 @@ param(
 # bridge instead of silently skipping a block.
 $ErrorActionPreference = 'Continue'
 $adb = @($env:DSH_ADB,
-  "$env:USERPROFILE\Desktop\_\u5de5\u5177\_android_setup\platform-tools\adb.exe",
+  "$env:USERPROFILE\Desktop\_android_setup\platform-tools\adb.exe",
   "$env:USERPROFILE\Desktop\_android_setup\platform-tools\adb.exe") |
   Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if (-not $adb) { "adb not found"; exit 3 }

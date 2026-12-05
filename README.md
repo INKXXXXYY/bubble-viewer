@@ -1,8 +1,8 @@
 # bubble-viewer
 
-把 Android 上 **JYP bubble** 的聊天记录抓成结构化数据，在网页里按手机 App 的样子读，并自动翻译。
+把 Android 上 **bubble**（艺人与粉丝的私信 App）的聊天记录抓成结构化数据，在网页里按手机 App 的样子读，并自动翻译。
 
-Originally built to read NMIXX members' bubble messages without knowing Korean:
+Originally built to read a K-pop artist's bubble messages without knowing Korean:
 scrape the UI tree with `adb uiautomator`, dedupe, translate, serve a phone-shaped page,
 push an incremental digest by mail.
 

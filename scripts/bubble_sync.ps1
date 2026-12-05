@@ -17,7 +17,7 @@ $ErrorActionPreference = 'Continue'
 if (-not $Delta) { $Delta = Join-Path $PSScriptRoot 'bubble_delta.ps1' }
 
 # make sure the wireless adb link is alive before spending minutes on dumps
-$adbExe = @($env:DSH_ADB, "$env:USERPROFILE\Desktop\_工具\_android_setup\platform-tools\adb.exe",
+$adbExe = @($env:DSH_ADB, "$env:USERPROFILE\Desktop\_android_setup\platform-tools\adb.exe",
   "$env:USERPROFILE\Desktop\_android_setup\platform-tools\adb.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 if ($adbExe) {
   & $adbExe connect PHONE_IP:5555 | Out-Null

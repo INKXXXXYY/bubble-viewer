@@ -16,18 +16,15 @@ function DEDUPE(list) {
 const fs = require('fs');
 const path = require('path');
 
-const NOTES = 'C:/Users/hqy0309/Desktop/资料/笔记';
-const OUT = 'C:/Users/hqy0309/Desktop/项目/bubble_view/data.json';
+const NOTES = process.env.NOTES_DIR || path.join(__dirname, 'notes');
+const OUT = process.env.OUT_FILE || path.join(__dirname, 'data.json');
 const ZH = path.join(NOTES, 'bubble_zh.json');
 const IMG = path.join(NOTES, 'bubble_img.json');
 const HEARTS = path.join(NOTES, 'bubble_hearts.json');
 const heartsRaw = fs.existsSync(HEARTS) ? JSON.parse(fs.readFileSync(HEARTS, 'utf8').replace(/^\uFEFF/, '')) : {};
 
-const rooms = [
-  { id: 'sy', name: '설유니 •0•', artist: '설유니', file: 'bubble_雪允_1111-1112_原文.txt', avatar: 'images/ava_sy.png', heart: heartsRaw.sy || 512, bg: 'images/sy_1113_0955.png' },
-  { id: 'hw', name: '오해원', artist: '오해원', file: 'bubble_Haewon_1111-1112_原文.txt', avatar: 'images/ava_hw.png', bg: 'images/hw_647.jpg', heart: heartsRaw.hw || 479 },
-  { id: 'bae', name: '우리 솔이 💛', artist: '우리 솔이', file: 'bubble_2026-11-12_Bae_原文.txt', avatar: 'images/ava_bae.png', bg: 'images/bae_4_1024.png', heart: heartsRaw.bae || 479 },
-];
+const ROOMS_FILE = process.argv[2] || path.join(__dirname, 'rooms.json');
+const rooms = JSON.parse(fs.readFileSync(ROOMS_FILE, 'utf8').replace(/^\\uFEFF/, ''));
 
 const zhRaw = fs.existsSync(ZH) ? JSON.parse(fs.readFileSync(ZH, 'utf8').replace(/^\uFEFF/, '')) : {};
 const zhMap = Object.fromEntries(Object.entries(zhRaw).map(([k, v]) => [k.trim(), v]));

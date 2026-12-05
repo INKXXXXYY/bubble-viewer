@@ -6,7 +6,7 @@ param(
 # Expand collapsed quote bubbles ("查看全部") and record old truncated text -> new full text.
 # ASCII-only source.
 $ErrorActionPreference = 'Continue'
-$adb = @($env:DSH_ADB, "$env:USERPROFILE\Desktop\_工具\_android_setup\platform-tools\adb.exe",
+$adb = @($env:DSH_ADB, "$env:USERPROFILE\Desktop\_android_setup\platform-tools\adb.exe",
   "$env:USERPROFILE\Desktop\_android_setup\platform-tools\adb.exe") |
   Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 $serial = "192.168.3.16:5555"

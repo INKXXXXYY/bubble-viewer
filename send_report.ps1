@@ -2,7 +2,7 @@ param(
   [Parameter(Mandatory = $true)][string]$Status,      # ok | fail
   [string]$Summary = "",
   [string[]]$Attachments = @(),
-  [string]$Config = "C:\Users\hqy0309\Desktop\资料\配置与凭据\mail.json"
+  [string]$Config = "$env:USERPROFILE\mail.json"
 )
 # Send the bubble sync report by mail. Reads SMTP settings from $Config:
 # { "host": "...", "port": 465, "user": "...", "pass": "...", "from": "...", "to": ["..."] }

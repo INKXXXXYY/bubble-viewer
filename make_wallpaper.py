@@ -1,7 +1,7 @@
 from PIL import Image, ImageFilter
 
-SRC = r"C:\Users\hqy0309\Desktop\项目\bubble_view\wp_c0.jpg"
-OUT = r"C:\Users\hqy0309\Desktop\项目\bubble_view\wall_phone.jpg"
+SRC = r"PROJECT_DIR\wp_c0.jpg"
+OUT = r"PROJECT_DIR\wall_phone.jpg"
 W, H = 1080, 2340
 
 src = Image.open(SRC).convert("RGB")

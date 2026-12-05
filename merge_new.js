@@ -7,11 +7,8 @@ const [workRoot, notesDir, todayArg] = process.argv.slice(2);
 const _wd = ['\u65e5','\u4e00','\u4e8c','\u4e09','\u56db','\u4e94','\u516d'];
 const _d = new Date();
 const today = todayArg || (_d.getFullYear() + '\u5e74' + (_d.getMonth() + 1) + '\u6708' + _d.getDate() + '\u65e5\u661f\u671f' + _wd[_d.getDay()]);
-const rooms = [
-  { id: 'sy', file: 'bubble_雪允_1111-1112_原文.txt' },
-  { id: 'hw', file: 'bubble_Haewon_1111-1112_原文.txt' },
-  { id: 'bae', file: 'bubble_2026-11-12_Bae_原文.txt' }
-];
+const ROOMS_FILE = process.env.ROOMS_FILE || path.join(__dirname, 'rooms.json');
+const rooms = JSON.parse(fs.readFileSync(ROOMS_FILE, 'utf8').replace(/^\uFEFF/, ''));
 
 for (const r of rooms) {
   const newPath = path.join(workRoot, r.id, 'new.txt');

@@ -3,9 +3,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const NOTES = 'C:/Users/hqy0309/Desktop/资料/笔记';
+const NOTES = 'NOTES_DIR';
 const OUT = path.join(NOTES, 'bubble_img.json');
-const IMGDIR = 'C:/Users/hqy0309/Desktop/项目/bubble_view/images';
+const IMGDIR = 'PROJECT_DIR/images';
 const out = {};
 
 for (const room of ['sy', 'hw', 'bae']) {
