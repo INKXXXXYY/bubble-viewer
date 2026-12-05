@@ -1,0 +1,32 @@
+# data & personal stuff
+data.json
+*.orig.txt
+bubble_*.txt
+bubble_zh*.json
+bubble_state.json
+bubble_rooms.json
+bubble_mail_state.json
+bubble_img*.json
+bubble_quotes.json
+*_imgs.json
+bubble_hearts.json
+
+# media (real photos/videos stay local)
+images/*
+!images/.gitkeep
+
+# local work dirs
+_work/
+_tmp/
+node_modules/
+
+# secrets
+mail.json
+cred.xml
+*.pem
+*.key
+
+# os
+Thumbs.db
+desktop.ini
+.DS_Store

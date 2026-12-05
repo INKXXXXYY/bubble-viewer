@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bubble</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:#dfe4ec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;display:flex;justify-content:center}
+  .phone{width:100%;max-width:430px;height:100vh;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
+
+  .top{background:#fff;padding:10px 8px 0}
+  .topbar{display:flex;align-items:center;height:44px;gap:6px}
+  .iconbtn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;color:#1b1b1b}
+  .title{flex:1;text-align:center;font-size:17px;font-weight:600;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .subline{text-align:center;font-size:13px;color:#111;padding-bottom:8px}
+  .subline b{font-family:Georgia,serif;font-style:italic;font-weight:700}
+
+  .tabs{display:flex;gap:6px;padding:7px 12px;background:#fff;border-bottom:1px solid #eef0f4;overflow-x:auto}
+  .tab{border:0;background:#f2f4f8;color:#5b6270;font-size:12.5px;padding:6px 11px;border-radius:999px;white-space:nowrap;cursor:pointer}
+  .tab.active{background:#111;color:#fff}
+
+  .list{flex:1;overflow-y:auto;padding:14px 12px 8px;
+    background-image:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.45)),url(images/bg.jpg);
+    background-size:cover;background-position:center;background-attachment:local}
+  .day{text-align:center;margin:14px 0 12px}
+  .lastseen{display:flex;align-items:center;gap:8px;margin:14px 4px;color:#e2574c;font-size:12px}
+  .lastseen:before,.lastseen:after{content:'';flex:1;height:1px;background:rgba(226,87,76,.45)}
+  .day span{background:rgba(0,0,0,.28);color:#fff;font-size:11.5px;padding:4px 10px;border-radius:999px}
+  .row{display:flex;gap:8px;margin-bottom:14px;align-items:flex-start}
+  .row.me{flex-direction:row-reverse}
+  .ava{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:0 0 38px;background:#e7eaf0}
+  .ava img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06)}
+  .col{max-width:76%;display:flex;flex-direction:column;align-items:flex-start}
+  .row.me .col{align-items:flex-end}
+  .who{display:flex;align-items:center;gap:6px;margin:0 0 5px 2px;font-size:12.5px;color:#222}
+  .badge{background:#2f6df6;color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.4px;padding:2px 6px;border-radius:6px}
+  .line{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+  .bub{background:#fff;border-radius:16px;border-top-left-radius:6px;padding:9px 12px;font-size:15px;line-height:1.45;color:#111;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 2px rgba(16,24,40,.10);cursor:pointer}
+  .row.me .bub{border-radius:16px;border-top-right-radius:6px}
+  .bub img{display:block;max-width:100%;border-radius:10px;margin-top:6px}
+  .quote{font-size:13px;color:#8a93a3;background:#f3f5f9;border-left:3px solid #dbe2ee;padding:5px 8px;border-radius:8px;margin-bottom:6px;line-height:1.4}
+  .tr{margin-top:7px;padding-top:7px;border-top:1px dashed #e3e7ee;color:#3576f6;font-size:14px;line-height:1.5}
+  .abtn{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:1px solid #d7dbe3;background:rgba(255,255,255,.9);color:#8b93a1;font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:6px}
+  .abtn.on{background:#2f6df6;border-color:#2f6df6;color:#fff}
+  .stamp{font-size:10.5px;color:#6f7683;margin:4px 2px 0;text-shadow:0 1px 2px rgba(255,255,255,.7)}
+
+  .composer{display:flex;align-items:center;gap:8px;padding:8px 10px 10px;background:#fff;border-top:1px solid #eef0f4}
+  .field{flex:1;background:#f2f4f8;border-radius:999px;padding:10px 14px;color:#a5abb6;font-size:14px}
+  .send{width:34px;height:34px;border-radius:50%;background:#2f6df6;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;border:0}
+  .emo{width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#8b93a1;border:0;background:transparent;font-size:18px}
+
+  .fab{position:absolute;right:14px;bottom:80px;display:flex;flex-direction:column;gap:8px;z-index:9}
+  .fab button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(17,17,17,.82);color:#fff;font-size:12.5px;cursor:pointer;backdrop-filter:blur(4px)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="topbar">
+      <button class="iconbtn" id="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="title" id="title">bubble</div>
+      <button class="iconbtn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg></button>
+      <button class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>
+    </div>
+    <div class="subline"><b>bubble</b> 💖 <span id="heart"></span></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="list" id="list"></div>
+  <div class="fab">
+    <button id="toggleZh" title="全部译文">译</button>
+    <button id="reload" title="刷新">↻</button>
+  </div>
+  <div class="composer">
+    <button class="emo">☺</button>
+    <div class="field">消息输入…</div>
+    <button class="send">➤</button>
+  </div>
+</div>
+<script>
+let data = { rooms: [] }, cur = 0, showAll = true;
+const $ = (id) => document.getElementById(id);
+
+async function load() {
+  try {
+    const fresh = await (await fetch('data.json?' + Date.now())).json();
+    if (fresh.updated === data.updated && data.rooms.length === fresh.rooms.length) { return; }
+    data = fresh;
+    cur = Math.min(cur, data.rooms.length - 1);
+    renderTabs(); render();
+  } catch (e) {
+    $('list').innerHTML = '<div class="day"><span>数据加载失败</span></div>';
+  }
+}
+function renderTabs() {
+  const t = $('tabs'); t.innerHTML = '';
+  data.rooms.forEach((room, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === cur ? ' active' : '');
+    b.textContent = room.name;
+    b.onclick = () => { cur = i; renderTabs(); render(); };
+    t.appendChild(b);
+  });
+  const room = data.rooms[cur];
+  $('title').textContent = room ? room.name : 'bubble';
+  $('heart').textContent = room && room.heart ? '+' + room.heart : '';
+}
+function getLastRead() { try { return JSON.parse(localStorage.getItem('bubbleLastRead') || '{}'); } catch (e) { return {}; } }
+function setLastRead(id, key) { const m = getLastRead(); m[id] = key; localStorage.setItem('bubbleLastRead', JSON.stringify(m)); }
+function render() {
+  const room = data.rooms[cur];
+  if (!room) return;
+  const list = $('list');
+  const prevTop = list.scrollTop;
+  let anchorI = null;
+  for (const rr of list.querySelectorAll('.row')) { if (rr.offsetTop >= prevTop - 8) { anchorI = rr.dataset.i; break; } }
+  const atBottom = (list.scrollHeight - list.scrollTop - list.clientHeight) < 80;
+  list.innerHTML = '';
+  if (room.bg) { list.style.backgroundImage = "linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)), url(" + room.bg + ")"; }
+  let pendingDay = '';
+  const lastReadKey = (getLastRead() || {})[room.id] || '';
+  let mi = -1;
+  room.messages.forEach((m) => {
+    mi++;
+    if (m.divider) { pendingDay = m.orig; return; }
+    if (pendingDay) {
+      const d = document.createElement('div');
+      d.className = 'day';
+      d.innerHTML = '<span>' + pendingDay.replace(/===/g, '').trim() + '</span>';
+      list.appendChild(d);
+      pendingDay = '';
+    }
+    // 上次看到这里 marker
+    if (lastReadKey && lastReadKey === String(m.time || '') + '|' + String(m.orig || '')) {
+      const sep = document.createElement('div');
+      sep.className = 'lastseen';
+      sep.textContent = '上次看到这里';
+      list.appendChild(sep);
+    }
+    const row = document.createElement('div');
+    row.dataset.i = String(mi);
+    row.className = 'row' + (m.me ? ' me' : '');
+    const ava = document.createElement('div');
+    ava.className = 'ava';
+    if (room.avatar) ava.innerHTML = '<img src="' + room.avatar + '">';
+    const col = document.createElement('div');
+    col.className = 'col';
+    if (!m.me) {
+      const who = document.createElement('div');
+      who.className = 'who';
+      who.innerHTML = '<span class="badge">ARTIST</span><span>' + (m.name || room.artist || '') + '</span>';
+      col.appendChild(who);
+    }
+    const line = document.createElement('div');
+    line.className = 'line';
+    const bub = document.createElement('div');
+    bub.className = 'bub';
+    let mainText = m.orig || '';
+    let quoteText = '';
+    if (mainText.indexOf('[引用]') === 0) {
+      const body = mainText.slice(4).trim();
+      const parts = body.split(' → ');
+      quoteText = parts[0] || '';
+      mainText = parts.length > 1 ? parts.slice(1).join(' → ') : '';
+      if (!mainText && m.zh) mainText = '';
+    }
+    if (quoteText) {
+      const q = document.createElement('div');
+      q.className = 'quote';
+      q.textContent = quoteText;
+      bub.appendChild(q);
+    }
+    if (mainText && mainText !== '[图片]') { const t = document.createElement('div'); t.textContent = mainText; bub.appendChild(t); }
+    if (m.img) {
+      if (/\.mp4$/i.test(m.img)) { const v = document.createElement('video'); v.src = m.img; v.controls = true; v.playsInline = true; v.style.maxWidth = '100%'; v.style.borderRadius = '10px'; v.style.marginTop = '6px'; bub.appendChild(v); }
+      else { const im = document.createElement('img'); im.src = m.img; im.style.maxWidth = '100%'; im.style.borderRadius = '10px'; im.style.marginTop = '6px'; im.style.display = 'block'; bub.appendChild(im); }
+    }
+    const shown = (m._show === undefined ? showAll : m._show) && !!m.zh;
+    if (shown) { const tr = document.createElement('div'); tr.className = 'tr'; tr.textContent = m.zh; bub.appendChild(tr); }
+    line.appendChild(bub);
+    if (m.zh) {
+      const a = document.createElement('button');
+      a.className = 'abtn' + (shown ? ' on' : '');
+      a.textContent = 'A';
+      a.title = '翻译这条';
+      a.onclick = (ev) => { ev.stopPropagation(); m._show = !shown; render(); };
+      line.appendChild(a);
+    }
+    bub.onclick = () => { if (m.zh) { m._show = !shown; render(); } };
+    col.appendChild(line);
+    const st = document.createElement('div');
+    st.className = 'stamp';
+    st.textContent = m.time || '';
+    col.appendChild(st);
+    row.appendChild(ava); row.appendChild(col);
+    list.appendChild(row);
+  });
+  if (atBottom) {
+    const last = room.messages.filter((x) => !x.divider).pop();
+    if (last) setLastRead(room.id, String(last.time || '') + '|' + String(last.orig || ''));
+    list.scrollTop = list.scrollHeight;
+  } else if (anchorI !== null) {
+    const el = list.querySelector('.row[data-i="' + anchorI + '"]');
+    list.scrollTop = el ? (el.offsetTop - 12) : prevTop;
+  } else {
+    list.scrollTop = prevTop;
+  }
+}
+async function requestMissingTranslations() {
+  const room = data.rooms[cur] || { messages: [] };
+  const todo = [];
+  room.messages.forEach((m, i) => { if (m.orig && !m.zh && m.orig.indexOf('[图片') !== 0) todo.push({ id: String(i), text: m.orig }); });
+  if (!todo.length) return 0;
+  const batch = todo.slice(0, 40);
+  try {
+    const r = await fetch('api/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: batch })
+    });
+    const map = await r.json();
+    let n = 0;
+    for (const [id, zh] of Object.entries(map)) {
+      if (zh) { room.messages[Number(id)].zh = zh; n++; }
+    }
+    return n;
+  } catch (e) { return -1; }
+}
+$('toggleZh').onclick = async (e) => {
+  showAll = !showAll;
+  e.target.textContent = showAll ? '译' : '原';
+  e.target.style.background = showAll ? 'rgba(17,17,17,.82)' : 'rgba(120,120,120,.75)';
+  (data.rooms[cur] || { messages: [] }).messages.forEach((m) => { m._show = undefined; });
+  render();
+  if (showAll) {
+    e.target.textContent = '…';
+    const n = await requestMissingTranslations();
+    e.target.textContent = '译';
+    if (n > 0) render();
+  }
+};
+$('reload').onclick = load;
+$('back').onclick = () => { cur = (cur + data.rooms.length - 1) % data.rooms.length; renderTabs(); render(); };
+load();
+/* auto refresh removed: it stole the reading position */
+</script>
+</body>
+</html>
