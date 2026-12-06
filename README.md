@@ -100,3 +100,5 @@ cp data.sample.json data.json
 cp rooms.sample.json rooms.json
 python -m http.server 8901   # 打开 http://127.0.0.1:8901/
 ```
+
+完整许可见 [LICENSE](LICENSE)。
